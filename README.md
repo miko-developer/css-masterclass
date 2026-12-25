@@ -2,6 +2,9 @@
 
 A single-session CSS learning hub for teaching and practice, built with HTML, JavaScript and Tailwind CSS.
 
+
+**[Live demo](https://csss-master-class.netlify.app/)**
+
 ## Purpose
 
 It helps a teacher run one CSS lesson and lets students try each idea as they learn it.
@@ -31,3 +34,7 @@ Open `index.html` in a browser. An internet connection is needed for the styling
 ## Built with
 
 HTML, JavaScript, Tailwind CSS, Chart.js and Font Awesome
+
+## Copyright
+
+© 2026 Michael Addisu. All rights reserved.
