@@ -1,0 +1,23 @@
+.chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 340px;
+            }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .code-keyword { color: #d946ef; font-weight: 600; }
+        .code-selector { color: #0284c7; font-weight: 600; }
+        .code-prop { color: #ea580c; }
+        .code-val { color: #16a34a; }
+        .code-comment { color: #94a3b8; font-style: italic; }

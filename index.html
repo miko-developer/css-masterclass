@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Essentials: Interactive Masterclass & Teaching Hub</title>
+    <meta name="description" content="Interactive CSS lessons with live box model, Flexbox and specificity tools.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"></script>
+    <!-- Font Awesome (CSS Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            900: '#0c4a6e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-brand-500 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">CSS Essentials Masterclass</h1>
+                        <p class="text-xs text-slate-500">Single-Session Teaching Hub &amp; Live Sandbox</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="hidden md:flex space-x-1">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-2 rounded-md text-sm font-medium transition-colors bg-brand-50 text-brand-600">
+                        <i class="fa-solid fa-chart-pie mr-1.5"></i> Course Overview
+                    </button>
+                    <button onclick="switchTab('modules')" id="nav-modules" class="nav-btn px-4 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-book-open mr-1.5"></i> Teaching Modules
+                    </button>
+                    <button onclick="switchTab('sandboxes')" id="nav-sandboxes" class="nav-btn px-4 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-sliders mr-1.5"></i> Visual Sandboxes
+                    </button>
+                    <button onclick="switchTab('exercise')" id="nav-exercise" class="nav-btn px-4 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-laptop-code mr-1.5"></i> Hands-On Exercise
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <select id="mobile-nav" onchange="switchTab(this.value)" class="bg-slate-100 border border-slate-300 text-slate-700 text-sm rounded-md focus:ring-brand-500 focus:border-brand-500 p-2">
+                        <option value="dashboard">Course Overview</option>
+                        <option value="modules">Teaching Modules</option>
+                        <option value="sandboxes">Visual Sandboxes</option>
+                        <option value="exercise">Hands-On Exercise</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- VIEW 1: COURSE OVERVIEW & TIME DASHBOARD -->
+        <section id="view-dashboard" class="space-y-8">
+            <!-- Section Intro -->
+            <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 mb-3">
+                            <i class="fa-solid fa-clock mr-1.5"></i> 60 – 90 Minutes Curriculum
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">CSS Essentials Teaching Dashboard</h2>
+                        <p class="mt-2 text-slate-600 leading-relaxed">
+                            Welcome to the single-session CSS Masterclass instructor portal. This application condenses core W3Schools web styling standards into a structured, highly visual teaching flow. Use this dashboard to pace your class, review high-level objectives, and access live visual tools.
+                        </p>
+                    </div>
+                    <!-- Quick Stats Cards -->
+                    <div class="grid grid-cols-2 gap-4 w-full md:w-auto shrink-0">
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                            <span class="block text-3xl font-extrabold text-brand-600">8</span>
+                            <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Core Modules</span>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                            <span class="block text-3xl font-extrabold text-emerald-600">1</span>
+                            <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Guided Exercise</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Objectives & Time Allocation Chart -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Objectives List (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center">
+                            <i class="fa-solid fa-bullseye text-brand-500 mr-2"></i> Class Learning Objectives
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-4">By the end of this single lesson, students will be able to perform the following core styling tasks:</p>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">1</span>
+                                <span><strong>Separate HTML &amp; CSS:</strong> Understand web stack roles and embed CSS via external, internal, and inline methods.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">2</span>
+                                <span><strong>Apply Selectors &amp; Specificity:</strong> Target elements accurately using Tag, Class (`.`), and ID (`#`) selectors with cascade rules.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">3</span>
+                                <span><strong>Master the Box Model:</strong> Calculate dimensions using Content, Padding, Border, Margin, and `box-sizing: border-box`.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">4</span>
+                                <span><strong>Construct Flexbox Layouts:</strong> Build responsive multi-column layouts using flex container &amp; item properties.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">5</span>
+                                <span><strong>Implement Responsiveness:</strong> Use media queries (`@media (max-width: 768px)`) for mobile layouts.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+                        <button onclick="switchTab('modules')" class="inline-flex items-center text-sm font-semibold text-brand-600 hover:text-brand-700">
+                            Start Teaching Modules <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Time Allocation Chart (5 cols) -->
+                <div class="lg:col-span-5 bg-white rounded-xl p-6 border border-slate-200 shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center">
+                        <i class="fa-solid fa-chart-column text-brand-500 mr-2"></i> Lesson Time Pacing (75 Mins Total)
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Recommended time allocation per module to ensure full lesson completion within one class session.</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teaching Roadmap Quick Cards -->
+            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">Lesson Sequence Overview</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 hover:border-brand-300 transition-colors">
+                        <span class="text-xs font-semibold text-brand-600 uppercase">Step 01</span>
+                        <h4 class="font-bold text-slate-800 mt-1">Syntax &amp; Integration</h4>
+                        <p class="text-xs text-slate-500 mt-1">Role of CSS, 3 inclusion methods, and core selector anatomy.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 hover:border-brand-300 transition-colors">
+                        <span class="text-xs font-semibold text-brand-600 uppercase">Step 02</span>
+                        <h4 class="font-bold text-slate-800 mt-1">Box Model &amp; Display</h4>
+                        <p class="text-xs text-slate-500 mt-1">Padding, border, margin calculations and block vs inline display.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 hover:border-brand-300 transition-colors">
+                        <span class="text-xs font-semibold text-brand-600 uppercase">Step 03</span>
+                        <h4 class="font-bold text-slate-800 mt-1">Flexbox &amp; Position</h4>
+                        <p class="text-xs text-slate-500 mt-1">Flex container alignment properties and absolute/relative positioning.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 hover:border-brand-300 transition-colors">
+                        <span class="text-xs font-semibold text-brand-600 uppercase">Step 04</span>
+                        <h4 class="font-bold text-slate-800 mt-1">Media Queries &amp; Lab</h4>
+                        <p class="text-xs text-slate-500 mt-1">Mobile breakpoints and completing the 3-card product feature lab.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VIEW 2: INTERACTIVE MODULE READER -->
+        <section id="view-modules" class="hidden space-y-6">
+            <!-- Intro Paragraph -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900">CSS Masterclass Teaching Notes</h2>
+                <p class="mt-1 text-slate-600 text-sm">
+                    Select any module from the sidebar below to access formatted lecture notes, W3Schools reference concepts, code snippets, and key student talking points.
+                </p>
+            </div>
+
+            <!-- Two-Column Reader Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sidebar Menu (4 cols) -->
+                <div class="lg:col-span-4 space-y-2">
+                    <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm sticky top-20">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider px-3 py-2 block">Modules Directory</span>
+                        <div id="module-menu" class="space-y-1">
+                            <!-- JS Populated Menu Buttons -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Display Panel (8 cols) -->
+                <div class="lg:col-span-8">
+                    <div id="module-content-display" class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                        <!-- Dynamic Content Inserted via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VIEW 3: LIVE VISUAL TEACHING SANDBOXES -->
+        <section id="view-sandboxes" class="hidden space-y-8">
+            <!-- Section Header -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-900">Interactive Teaching Sandboxes</h2>
+                <p class="mt-1 text-slate-600 text-sm">
+                    Use these three real-time visual tools during your class lecture to demonstrate the Box Model calculation, Flexbox layout alignment, and Specificity precedence live on screen.
+                </p>
+            </div>
+
+            <!-- TOOL 1: BOX MODEL CALCULATOR & VISUALIZER -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-brand-400 uppercase tracking-wider">Tool 1</span>
+                        <h3 class="text-lg font-bold">Interactive CSS Box Model Calculator</h3>
+                    </div>
+                    <span class="text-xs bg-slate-800 px-3 py-1 rounded-full text-slate-300 font-mono">box-sizing: border-box</span>
+                </div>
+                
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Controls (5 cols) -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold text-slate-700 mb-1">
+                                <span>Content Width (px):</span>
+                                <span id="bm-val-width" class="text-brand-600 font-mono">240px</span>
+                            </div>
+                            <input type="range" id="bm-input-width" min="150" max="320" value="240" oninput="updateBoxModel()" class="w-full accent-brand-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold text-slate-700 mb-1">
+                                <span>Padding (px):</span>
+                                <span id="bm-val-padding" class="text-emerald-600 font-mono">20px</span>
+                            </div>
+                            <input type="range" id="bm-input-padding" min="0" max="50" value="20" oninput="updateBoxModel()" class="w-full accent-emerald-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold text-slate-700 mb-1">
+                                <span>Border (px):</span>
+                                <span id="bm-val-border" class="text-amber-600 font-mono">4px</span>
+                            </div>
+                            <input type="range" id="bm-input-border" min="0" max="20" value="4" oninput="updateBoxModel()" class="w-full accent-amber-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold text-slate-700 mb-1">
+                                <span>Margin (px):</span>
+                                <span id="bm-val-margin" class="text-orange-600 font-mono">15px</span>
+                            </div>
+                            <input type="range" id="bm-input-margin" min="0" max="40" value="15" oninput="updateBoxModel()" class="w-full accent-orange-500">
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-600 space-y-1">
+                            <p><strong>Calculated Element Rendered Dimensions:</strong></p>
+                            <p class="font-mono">Total Width = Content + Left/Right Padding + Borders</p>
+                            <p class="font-mono text-brand-600 font-bold text-sm" id="bm-total-calc">Total Width: 288px</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Render Box (7 cols) -->
+                    <div class="lg:col-span-7 flex justify-center items-center bg-slate-100 p-8 rounded-xl min-h-[320px] overflow-auto">
+                        <!-- Concentric Box Diagram -->
+                        <div id="bm-visual-margin" class="bg-orange-100 border-2 border-dashed border-orange-400 p-4 rounded-lg transition-all text-center">
+                            <span class="text-[10px] font-bold text-orange-700 uppercase block mb-1">Margin Area</span>
+                            <div id="bm-visual-border" class="bg-amber-200 border-4 border-amber-500 p-4 rounded transition-all">
+                                <span class="text-[10px] font-bold text-amber-800 uppercase block mb-1">Border</span>
+                                <div id="bm-visual-padding" class="bg-emerald-100 border-2 border-dashed border-emerald-400 p-4 rounded transition-all">
+                                    <span class="text-[10px] font-bold text-emerald-700 uppercase block mb-1">Padding</span>
+                                    <div id="bm-visual-content" class="bg-brand-500 text-white font-mono text-xs font-bold p-4 rounded shadow-sm text-center">
+                                        Content Area
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- TOOL 2: FLEXBOX LAYOUT ENGINE SANDBOX -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-brand-400 uppercase tracking-wider">Tool 2</span>
+                        <h3 class="text-lg font-bold">Flexbox Live Layout Sandbox</h3>
+                    </div>
+                    <span class="text-xs bg-slate-800 px-3 py-1 rounded-full text-slate-300 font-mono">display: flex</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Controls Column (4 cols) -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">flex-direction</label>
+                            <select id="flex-dir" onchange="updateFlexSandbox()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-lg p-2 font-mono">
+                                <option value="flex-row">row (default)</option>
+                                <option value="flex-col">column</option>
+                                <option value="flex-row-reverse">row-reverse</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">justify-content (Main Axis)</label>
+                            <select id="flex-justify" onchange="updateFlexSandbox()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-lg p-2 font-mono">
+                                <option value="justify-start">flex-start</option>
+                                <option value="justify-center">center</option>
+                                <option value="justify-end">flex-end</option>
+                                <option value="justify-between">space-between</option>
+                                <option value="justify-around">space-around</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">align-items (Cross Axis)</label>
+                            <select id="flex-align" onchange="updateFlexSandbox()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-lg p-2 font-mono">
+                                <option value="items-stretch">stretch</option>
+                                <option value="items-center">center</option>
+                                <option value="items-start">flex-start</option>
+                                <option value="items-end">flex-end</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">gap</label>
+                            <select id="flex-gap" onchange="updateFlexSandbox()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-lg p-2 font-mono">
+                                <option value="gap-4">16px (gap-4)</option>
+                                <option value="gap-2">8px (gap-2)</option>
+                                <option value="gap-8">32px (gap-8)</option>
+                                <option value="gap-0">0px</option>
+                            </select>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <span class="text-xs font-bold text-slate-600 block mb-1">Generated CSS:</span>
+                            <pre id="flex-code-out" class="font-mono text-xs text-brand-600 bg-white p-2 rounded border border-slate-200">display: flex;
+flex-direction: row;
+justify-content: flex-start;
+align-items: stretch;
+gap: 16px;</pre>
+                        </div>
+                    </div>
+
+                    <!-- Live Render View (8 cols) -->
+                    <div class="lg:col-span-8">
+                        <div id="flex-target-container" class="bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl p-4 min-h-[300px] h-full flex flex-row justify-start items-stretch gap-4 transition-all">
+                            <div class="bg-white border-2 border-brand-500 rounded-lg p-4 shadow-sm flex flex-col justify-center items-center min-w-[80px]">
+                                <span class="font-bold text-brand-600 font-mono">Item 1</span>
+                                <span class="text-[10px] text-slate-400">flex item</span>
+                            </div>
+                            <div class="bg-white border-2 border-brand-500 rounded-lg p-4 shadow-sm flex flex-col justify-center items-center min-w-[80px]">
+                                <span class="font-bold text-brand-600 font-mono">Item 2</span>
+                                <span class="text-[10px] text-slate-400">flex item</span>
+                            </div>
+                            <div class="bg-white border-2 border-brand-500 rounded-lg p-4 shadow-sm flex flex-col justify-center items-center min-w-[80px]">
+                                <span class="font-bold text-brand-600 font-mono">Item 3</span>
+                                <span class="text-[10px] text-slate-400">flex item</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- TOOL 3: SPECIFICITY SCORE CALCULATOR -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-brand-400 uppercase tracking-wider">Tool 3</span>
+                        <h3 class="text-lg font-bold">CSS Specificity Hierarchy Calculator</h3>
+                    </div>
+                    <span class="text-xs bg-slate-800 px-3 py-1 rounded-full text-slate-300 font-mono">Rule Precedence</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Calculator Form (6 cols) -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <p class="text-sm text-slate-600">
+                            Enter CSS selector parts or pick a preset sample to calculate its specificity score value:
+                        </p>
+                        
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preset Selectors:</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setSpecificityPreset('p')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded text-xs font-mono text-slate-700">p</button>
+                                <button onclick="setSpecificityPreset('.card .title')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded text-xs font-mono text-slate-700">.card .title</button>
+                                <button onclick="setSpecificityPreset('#header .nav-item:hover')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded text-xs font-mono text-slate-700">#header .nav-item:hover</button>
+                                <button onclick="setSpecificityPreset('inline')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded text-xs font-mono text-slate-700">style="" (Inline)</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                <span class="block text-xs font-bold text-slate-500">Inline</span>
+                                <input type="number" id="spec-inline" min="0" max="1" value="0" onchange="calcSpecificity()" class="w-full text-center font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:outline-none">
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                <span class="block text-xs font-bold text-slate-500">IDs (#)</span>
+                                <input type="number" id="spec-id" min="0" max="9" value="1" onchange="calcSpecificity()" class="w-full text-center font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:outline-none">
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                <span class="block text-xs font-bold text-slate-500">Classes (.)</span>
+                                <input type="number" id="spec-class" min="0" max="9" value="1" onchange="calcSpecificity()" class="w-full text-center font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:outline-none">
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                <span class="block text-xs font-bold text-slate-500">Elements</span>
+                                <input type="number" id="spec-element" min="0" max="9" value="0" onchange="calcSpecificity()" class="w-full text-center font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Breakdown (6 cols) -->
+                    <div class="lg:col-span-6 bg-slate-50 p-6 rounded-xl border border-slate-200 text-center space-y-3">
+                        <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Combined Specificity Weight</span>
+                        <div id="spec-score-display" class="text-4xl font-extrabold font-mono text-brand-600 tracking-wider">
+                            0 1 1 0
+                        </div>
+                        <p id="spec-explanation" class="text-xs text-slate-600 leading-relaxed max-w-sm mx-auto">
+                            Score tuple format: (Inline, ID, Class/Attribute, Element). Higher numbers override lower specificities regardless of CSS file order!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VIEW 4: HANDS-ON EXERCISE & CHEAT SHEET -->
+        <section id="view-exercise" class="hidden space-y-8">
+            <!-- Exercise Prompt -->
+            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+                    <div>
+                        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-bold rounded text-xs uppercase">Classroom Exercise</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-2">Product Feature Card Section</h2>
+                        <p class="text-sm text-slate-600 mt-1">Students will construct a responsive 3-card product section with hover animations using Flexbox and Box Model rules.</p>
+                    </div>
+                    <!-- View Toggle -->
+                    <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1">
+                        <button onclick="toggleExMode('preview')" id="btn-ex-preview" class="px-3 py-1.5 rounded-md text-xs font-bold bg-white text-slate-800 shadow-sm">Live Result Preview</button>
+                        <button onclick="toggleExMode('html')" id="btn-ex-html" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900">HTML Starter</button>
+                        <button onclick="toggleExMode('css')" id="btn-ex-css" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900">CSS Solution</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise Container Panel -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <!-- 1. Live Preview -->
+                <div id="ex-panel-preview" class="space-y-6">
+                    <div class="text-center max-w-md mx-auto mb-6">
+                        <h3 class="text-xl font-bold text-slate-900">Our Core Services</h3>
+                        <p class="text-xs text-slate-500 mt-1">Built live in class using Flexbox, CSS box model, and interactive hover transformations.</p>
+                    </div>
+
+                    <!-- 3 Cards Layout -->
+                    <div class="flex flex-col md:flex-row gap-6 max-w-4xl mx-auto">
+                        <div class="bg-white border border-slate-200 rounded-lg p-6 flex-1 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                            <div class="w-10 h-10 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center mb-4 font-bold">
+                                <i class="fa-solid fa-paintbrush"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">Web Design</h4>
+                            <p class="text-xs text-slate-500 mb-4 leading-relaxed">Crafting modern, visually appealing static site layouts.</p>
+                            <button class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2 rounded text-xs transition-colors">Learn More</button>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-lg p-6 flex-1 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                            <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-4 font-bold">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">Frontend Dev</h4>
+                            <p class="text-xs text-slate-500 mb-4 leading-relaxed">Building responsive HTML/CSS single-page web applications.</p>
+                            <button class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2 rounded text-xs transition-colors">Learn More</button>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-lg p-6 flex-1 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                            <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-4 font-bold">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 mb-2">Optimization</h4>
+                            <p class="text-xs text-slate-500 mb-4 leading-relaxed">Fast loading speeds and high accessibility standards.</p>
+                            <button class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2 rounded text-xs transition-colors">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. HTML Starter Code -->
+                <div id="ex-panel-html" class="hidden">
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg font-mono text-xs overflow-x-auto"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;CSS Hands-On Exercise&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="header"&gt;
+    &lt;h1&gt;Our Core Services&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container"&gt;
+    &lt;div class="card"&gt;
+      &lt;h3&gt;Web Design&lt;/h3&gt;
+      &lt;p&gt;Crafting modern, clean visual layouts.&lt;/p&gt;
+      &lt;button class="btn"&gt;Learn More&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="card"&gt;
+      &lt;h3&gt;Frontend Dev&lt;/h3&gt;
+      &lt;p&gt;Building responsive HTML/CSS web applications.&lt;/p&gt;
+      &lt;button class="btn"&gt;Learn More&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="card"&gt;
+      &lt;h3&gt;Optimization&lt;/h3&gt;
+      &lt;p&gt;Fast load speeds and accessibility standards.&lt;/p&gt;
+      &lt;button class="btn"&gt;Learn More&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <!-- 3. CSS Solution Code -->
+                <div id="ex-panel-css" class="hidden">
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg font-mono text-xs overflow-x-auto"><code>/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #334155;
+  padding: 40px 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Flexbox Layout */
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Card Styling (Box Model) */
+.card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 24px;
+  flex: 1;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Button & Hover Effects */
+.btn {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Responsive Media Query */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Searchable Cheat Sheet Table -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Quick Reference CSS Cheat Sheet</h3>
+                        <p class="text-xs text-slate-500">Filter key properties, syntax guidelines, and pro-tips.</p>
+                    </div>
+                    <input type="text" id="cheatsheet-search" onkeyup="filterCheatSheet()" placeholder="Search property (e.g. flex, margin, rem)..." class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table id="cheatsheet-table" class="w-full text-left text-xs text-slate-600">
+                        <thead class="bg-slate-100 text-slate-700 uppercase font-bold text-[10px] tracking-wider">
+                            <tr>
+                                <th class="p-3">Property / Rule</th>
+                                <th class="p-3">Syntax Example</th>
+                                <th class="p-3">Description &amp; Best Practice</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-mono">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-brand-600">box-sizing</td>
+                                <td class="p-3 text-slate-800">box-sizing: border-box;</td>
+                                <td class="p-3 font-sans">Includes padding and border in width calculation. Always set globally (`*`).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-brand-600">display: flex</td>
+                                <td class="p-3 text-slate-800">display: flex; gap: 20px;</td>
+                                <td class="p-3 font-sans">Turns element into a 1D flex container for modern row/column layouts.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-brand-600">margin: auto</td>
+                                <td class="p-3 text-slate-800">margin: 0 auto;</td>
+                                <td class="p-3 font-sans">Horizontally centers block elements with fixed max-widths.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-brand-600">rem unit</td>
+                                <td class="p-3 text-slate-800">font-size: 1.25rem;</td>
+                                <td class="p-3 font-sans">Relative to root HTML size (1rem = 16px). Best practice for responsive typography.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3 font-bold text-brand-600">@media query</td>
+                                <td class="p-3 text-slate-800">@media (max-width: 768px) { ... }</td>
+                                <td class="p-3 font-sans">Applies conditional CSS rules for screen dimensions smaller than 768px.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <p>CSS Essentials Single-Session Masterclass Portal &bull; Based on W3Schools CSS tutorials</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
