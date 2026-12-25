@@ -1,7 +1,11 @@
 # CSS Essentials: Interactive Masterclass
 
 A single-session CSS learning hub for teaching and practice, built with HTML, JavaScript and Tailwind CSS.
+
+
 **[Live demo](https://csss-master-class.netlify.app/)**
+
+
 
 ## Purpose
 
